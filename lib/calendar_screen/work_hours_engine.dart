@@ -34,6 +34,8 @@ class WorkHoursEngine {
     '1_2026': [2],
     '4_2026': [21],
     '5_2026': [31],
+    '1_2027': [2],
+    '5_2027': [11, 30],
   };
 
   static List<int> _getHolidaysByMonthYear({required int month, required int year}) {
