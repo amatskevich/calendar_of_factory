@@ -1,3 +1,4 @@
+import 'package:calendaroffactory/providers/user_settings.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
@@ -65,13 +66,11 @@ class WelcomeDialog extends StatelessWidget {
                 ),
               ),
             ),
-            const Center(
-              child: const FittedBox(
-                child: const Text(
+            Center(
+              child: FittedBox(
+                child: Text(
                   'Выбирайте тему оформления:\n\n'
-                  'фиолетовая\n'
-                  'красная\n'
-                  'синяя',
+                  '${UserSettings.availableThemeNames.join('\n').toLowerCase()}',
                   style: const TextStyle(fontSize: 25),
                   textAlign: TextAlign.center,
                 ),

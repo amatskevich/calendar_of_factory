@@ -47,6 +47,13 @@ class UserSettings with ChangeNotifier {
     ),
   };
 
+  /// Themes that can no longer be selected, but keep working for users who already have them.
+  /// Remove a name from here to make the theme available again.
+  static const Set<String> _hiddenThemes = {longLife};
+
+  static List<String> get availableThemeNames =>
+      themes.keys.where((name) => !_hiddenThemes.contains(name)).toList();
+
   static const _themeKey = 'by.matskevich.calendaroffactory.theme';
   static const _carouselKey = 'by.matskevich.calendaroffactory.carousel';
 
