@@ -34,6 +34,7 @@ class _ThemeDropdownState extends State<ThemeDropdown> {
 
   @override
   Widget build(BuildContext context) {
+    final availableThemes = UserSettings.availableThemeNames;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InputDecorator(
@@ -51,8 +52,16 @@ class _ThemeDropdownState extends State<ThemeDropdown> {
               fontSize: 23,
             ),
             icon: const Icon(Icons.keyboard_arrow_down),
-            value: _selectedItem,
-            items: UserSettings.availableThemeNames.map((item) {
+            // A hidden theme is not among the items, so its name is shown as a hint instead.
+            value: availableThemes.contains(_selectedItem) ? _selectedItem : null,
+            hint: Text(
+              _selectedItem,
+              style: const TextStyle(
+                color: Colors.black,
+                fontSize: 23,
+              ),
+            ),
+            items: availableThemes.map((item) {
               return DropdownMenuItem<String>(
                 value: item,
                 child: FittedBox(

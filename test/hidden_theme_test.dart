@@ -7,35 +7,53 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const _themeKey = 'by.matskevich.calendaroffactory.theme';
 
+Future<UserSettings> _pumpDropdown(WidgetTester tester, String theme) async {
+  final settings = UserSettings(theme, '');
+  await tester.pumpWidget(
+    ChangeNotifierProvider.value(
+      value: settings,
+      child: const MaterialApp(home: Scaffold(body: ThemeDropdown())),
+    ),
+  );
+  return settings;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Saved red theme falls back to default and stays stored', () async {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  test('Saved red theme is kept', () async {
     SharedPreferences.setMockInitialValues({_themeKey: UserSettings.longLife});
 
-    expect(await UserSettings.retrieveThemeFromPreferences(), UserSettings.smellChabor);
+    final theme = await UserSettings.retrieveThemeFromPreferences();
 
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString(_themeKey), UserSettings.longLife);
+    expect(theme, UserSettings.longLife);
+    expect(UserSettings(theme, '').getUserTheme(), UserSettings.themes[UserSettings.longLife]);
   });
 
-  test('Saved visible theme is kept', () async {
-    SharedPreferences.setMockInitialValues({_themeKey: UserSettings.vasilky});
-
-    expect(await UserSettings.retrieveThemeFromPreferences(), UserSettings.vasilky);
-  });
-
-  testWidgets('Theme dropdown does not offer the red theme', (tester) async {
-    await tester.pumpWidget(
-      ChangeNotifierProvider.value(
-        value: UserSettings(UserSettings.smellChabor, ''),
-        child: const MaterialApp(home: Scaffold(body: ThemeDropdown())),
-      ),
-    );
+  testWidgets('Dropdown does not offer the red theme', (tester) async {
+    await _pumpDropdown(tester, UserSettings.smellChabor);
     await tester.tap(find.text(UserSettings.smellChabor));
     await tester.pumpAndSettle();
 
-    expect(find.text(UserSettings.vasilky), findsWidgets);
+    expect(find.text(UserSettings.vasilky).hitTestable(), findsOneWidget);
+    expect(find.text(UserSettings.longLife), findsNothing);
+  });
+
+  testWidgets('User with the red theme sees its name and can switch away', (tester) async {
+    final settings = await _pumpDropdown(tester, UserSettings.longLife);
+    expect(find.text(UserSettings.longLife), findsOneWidget);
+    expect(settings.currentThemeName, UserSettings.longLife);
+
+    await tester.tap(find.byType(DropdownButtonHideUnderline));
+    await tester.pumpAndSettle();
+    // Only the closed field shows the name, the opened menu does not.
+    expect(find.text(UserSettings.longLife), findsOneWidget);
+
+    await tester.tap(find.text(UserSettings.vasilky).hitTestable());
+    await tester.pumpAndSettle();
+    expect(settings.currentThemeName, UserSettings.vasilky);
     expect(find.text(UserSettings.longLife), findsNothing);
   });
 }

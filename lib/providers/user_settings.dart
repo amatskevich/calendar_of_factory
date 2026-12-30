@@ -47,7 +47,7 @@ class UserSettings with ChangeNotifier {
     ),
   };
 
-  /// Themes that are still implemented but not offered to the user.
+  /// Themes that can no longer be selected, but keep working for users who already have them.
   /// Remove a name from here to make the theme available again.
   static const Set<String> _hiddenThemes = {longLife};
 
@@ -80,12 +80,7 @@ class UserSettings with ChangeNotifier {
 
   static Future<String> retrieveThemeFromPreferences() async {
     final prefs = await SharedPreferences.getInstance();
-    final savedTheme = prefs.getString(_themeKey);
-    // The saved value is left untouched, so it applies again once the theme is no longer hidden.
-    if (savedTheme == null || _hiddenThemes.contains(savedTheme)) {
-      return availableThemeNames.first;
-    }
-    return savedTheme;
+    return prefs.getString(_themeKey) ?? themes.keys.first;
   }
 
   static Future<String> retrieveCarouselFromPreferences() async {
