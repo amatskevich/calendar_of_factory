@@ -47,6 +47,13 @@ class UserSettings with ChangeNotifier {
     ),
   };
 
+  /// Themes that are still implemented but not offered to the user.
+  /// Remove a name from here to make the theme available again.
+  static const Set<String> _hiddenThemes = {longLife};
+
+  static List<String> get availableThemeNames =>
+      themes.keys.where((name) => !_hiddenThemes.contains(name)).toList();
+
   static const _themeKey = 'by.matskevich.calendaroffactory.theme';
   static const _carouselKey = 'by.matskevich.calendaroffactory.carousel';
 
@@ -73,7 +80,12 @@ class UserSettings with ChangeNotifier {
 
   static Future<String> retrieveThemeFromPreferences() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_themeKey) ?? themes.keys.first;
+    final savedTheme = prefs.getString(_themeKey);
+    // The saved value is left untouched, so it applies again once the theme is no longer hidden.
+    if (savedTheme == null || _hiddenThemes.contains(savedTheme)) {
+      return availableThemeNames.first;
+    }
+    return savedTheme;
   }
 
   static Future<String> retrieveCarouselFromPreferences() async {

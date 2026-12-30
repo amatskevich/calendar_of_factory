@@ -10,7 +10,7 @@ class ThemeDropdown extends StatefulWidget {
 }
 
 class _ThemeDropdownState extends State<ThemeDropdown> {
-  String _selectedItem = UserSettings.themes.keys.first;
+  String _selectedItem = UserSettings.availableThemeNames.first;
 
   void _onChange(String? selectedItem) {
     setState(() {
@@ -52,7 +52,7 @@ class _ThemeDropdownState extends State<ThemeDropdown> {
             ),
             icon: const Icon(Icons.keyboard_arrow_down),
             value: _selectedItem,
-            items: UserSettings.themes.keys.map((item) {
+            items: UserSettings.availableThemeNames.map((item) {
               return DropdownMenuItem<String>(
                 value: item,
                 child: FittedBox(
