@@ -20,7 +20,6 @@ flutter build appbundle    # release -> build/app/outputs/bundle/release/app-rel
 ```
 
 Notes:
-- `test/widget_test.dart` is unmodified Flutter counter boilerplate and fails; ignore it or delete it, don't try to "fix" the app to satisfy it.
 - If the build fails with `Cannot open file, path = './pubspec.lock' (OS Error: Permission denied)`, the fix is `sudo chown -R $USER <flutter-sdk-dir>`.
 - Version is bumped manually in `pubspec.yaml` (`version: x.y.z+build`) for each release.
 
@@ -40,4 +39,4 @@ Yearly maintenance (most commits are this): add the next year's salary days to `
 
 Screens are under `lib/<name>_screen/` and are registered as named routes in `main.dart` (each screen class exposes a static `routeName`). The main screen has a single-shift view and a multi-shift view (`lib/main_screen/single_view`, `multi_view`).
 
-Tests use `Timetables.forTests()` / `DatabaseService.forTests()`, which skip loading from SQLite so the hardcoded schedules can be tested without a device.
+Tests use `Timetables.forTests()` / `DatabaseService.forTests()`, which skip loading from SQLite so the hardcoded schedules can be tested without a device. Persistence tests run against a real SQLite in a temporary directory (`test/helpers/test_database.dart`) and need the system `libsqlite3`; `test/helpers/fake_database_service.dart` is for tests that only check what gets saved.
