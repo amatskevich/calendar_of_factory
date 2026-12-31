@@ -31,7 +31,7 @@ dependencies:
   package_info_plus: ^5.0.1
   mailto: ^2.0.0
   url_launcher: ^6.0.12
-  carousel_slider: ^4.0.0
+  carousel_slider: ^5.0.0
   flutter_holo_date_picker: ^1.0.1+2
 
 dev_dependencies:

@@ -21,7 +21,7 @@ class MultiViewWidget extends StatefulWidget {
 
 class _MultiViewWidgetState extends State<MultiViewWidget> {
   int _current = 0;
-  final CarouselController _controller = CarouselController();
+  final CarouselSliderController _controller = CarouselSliderController();
 
   @override
   void initState() {
