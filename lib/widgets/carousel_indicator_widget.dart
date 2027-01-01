@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 class CarouselIndicator extends StatelessWidget {
   final int current;
-  final CarouselController controller;
+  final CarouselSliderController controller;
   final List<Timetable> timetables;
 
   const CarouselIndicator(this.current, this.controller, this.timetables, {Key? key}) : super(key: key);
